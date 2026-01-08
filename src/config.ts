@@ -6,7 +6,9 @@ export type Config = {
   dbUrl: string;
 };
 
-export function setUser(config: Config) {
+export function setUser(userName: string) {
+  const config = readConfig();
+  config.currentUserName = userName;
   writeConfig(config);
 }
 export function readConfig(): Config {
@@ -29,10 +31,14 @@ function getConfigFilePath(): string {
 }
 function writeConfig(cfg: Config) {
   const configFilePath = getConfigFilePath();
-  const content = JSON.stringify({
-    current_user_name: cfg.currentUserName,
-    db_url: cfg.dbUrl,
-  });
+  const content = JSON.stringify(
+    {
+      current_user_name: cfg.currentUserName,
+      db_url: cfg.dbUrl,
+    },
+    null,
+    2,
+  );
   try {
     fs.writeFileSync(configFilePath, content, "utf-8");
   } catch (err) {
@@ -43,15 +49,14 @@ function writeConfig(cfg: Config) {
 }
 function validateConfig(rawConfig: any): Config {
   if (
-    typeof rawConfig.db_url == "string" &&
-    typeof rawConfig.current_user_name == "string"
-  ) {
-    const config: Config = {
-      dbUrl: rawConfig.db_url,
-      currentUserName: rawConfig.current_user_name,
-    };
-    return config;
-  } else {
-    return {} as Config;
-  }
+    !rawConfig.current_user_name ||
+    typeof rawConfig.current_user_name != "string"
+  )
+    throw new Error("current_user_name is required");
+  if (!rawConfig.db_url || typeof rawConfig.db_url != "string")
+    throw new Error("db_url is required");
+  return {
+    currentUserName: rawConfig.current_user_name,
+    dbUrl: rawConfig.db_url,
+  };
 }

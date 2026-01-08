@@ -1,5 +1,8 @@
+import { setUser, readConfig, Config } from "./config";
 function main() {
-  console.log("Hello, world!");
+  setUser("nabil");
+  const savedUser = readConfig();
+  console.log(savedUser);
 }
 
 main();
