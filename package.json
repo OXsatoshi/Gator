@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "tsx ./src/index.ts",
+    "generate": "npx drizzle-kit generate",
+    "migrate": "npx drizzle-kit migrate",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -21,7 +23,12 @@
   "description": "",
   "devDependencies": {
     "@types/node": "^25.0.3",
+    "drizzle-kit": "^0.31.8",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.1",
+    "postgres": "^3.4.8"
   }
 }
