@@ -3,9 +3,9 @@ import {
   registerCommand,
   runCommand,
 } from "./commands/commands";
-import { handlerLogin } from "./commands/users";
-
-function main() {
+import { handlerLogin, handlerRegister } from "./commands/users";
+import { closeConnection } from "./db";
+async function main() {
   const args = process.argv.slice(2);
 
   if (args.length < 1) {
@@ -18,9 +18,10 @@ function main() {
   const commandsRegistry: CommandsRegistry = {};
 
   registerCommand(commandsRegistry, "login", handlerLogin);
-
+  registerCommand(commandsRegistry, "register", handlerRegister);
   try {
-    runCommand(commandsRegistry, cmdName, ...cmdArgs);
+    await runCommand(commandsRegistry, cmdName, ...cmdArgs);
+    process.exit(0);
   } catch (err) {
     if (err instanceof Error) {
       console.error(`Error running command ${cmdName}: ${err.message}`);
@@ -31,4 +32,4 @@ function main() {
   }
 }
 
-main();
+await main();
