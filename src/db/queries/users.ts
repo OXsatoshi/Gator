@@ -12,3 +12,7 @@ export async function getUserByName(name: string) {
 export async function clearUsers() {
   await db.execute(sql`TRUNCATE TABLE ${users} RESTART IDENTITY CASCADE`);
 }
+export async function getAllUsres() {
+  const result = await db.select().from(users);
+  return result.map((item) => item.name);
+}

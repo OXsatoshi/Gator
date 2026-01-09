@@ -3,12 +3,13 @@ import {
   registerCommand,
   runCommand,
 } from "./commands/commands";
+import { addFeed, agg } from "./commands/rss";
 import {
   handlerLogin,
   handlerRegister,
   hanlderResetDb,
+  handlerGetAllUsers,
 } from "./commands/users";
-import { closeConnection } from "./db";
 async function main() {
   const args = process.argv.slice(2);
 
@@ -24,6 +25,9 @@ async function main() {
   registerCommand(commandsRegistry, "login", handlerLogin);
   registerCommand(commandsRegistry, "register", handlerRegister);
   registerCommand(commandsRegistry, "reset", hanlderResetDb);
+  registerCommand(commandsRegistry, "users", handlerGetAllUsers);
+  registerCommand(commandsRegistry, "agg", agg);
+  registerCommand(commandsRegistry, "addfeed", addFeed);
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
     process.exit(0);
