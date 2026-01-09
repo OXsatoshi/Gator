@@ -1,5 +1,5 @@
 import { setUser } from "../config";
-import { createUser, getUserByName } from "src/db/queries/users";
+import { clearUsers, createUser, getUserByName } from "src/db/queries/users";
 export async function handlerLogin(cmdName: string, ...args: string[]) {
   if (args.length !== 1) {
     throw new Error(`usage: ${cmdName} <name>`);
@@ -25,4 +25,7 @@ export async function handlerRegister(cmdName: string, ...args: string[]) {
   const name = await createUser(userName);
   setUser(userName);
   console.log(`User ${name.name} was created successfully`);
+}
+export async function hanlderResetDb(cmdName: string, ...args: string[]) {
+  await clearUsers();
 }
