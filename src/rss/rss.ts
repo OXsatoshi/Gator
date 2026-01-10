@@ -38,15 +38,12 @@ export async function fetchFeed(url: string): Promise<RSSFeed> {
     const xmlText = await response.text();
     const result = parser.parse(xmlText);
 
-    // RSS feeds usually wrap everything in an <rss> tag
-    // We navigate to the channel object safely
     const channel = result.rss?.channel || result.feed || result.channel;
 
     if (!channel) {
       throw new Error("Invalid RSS format: Could not find channel data.");
     }
 
-    // Ensure 'item' is always an array (fast-xml-parser can return a single object)
     const items = Array.isArray(channel.item)
       ? channel.item
       : channel.item

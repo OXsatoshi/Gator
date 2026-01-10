@@ -3,7 +3,15 @@ import {
   registerCommand,
   runCommand,
 } from "./commands/commands";
-import { addFeed, agg } from "./commands/rss";
+import {
+  unfollow,
+  follow,
+  following,
+  addFeed,
+  agg,
+  feeds,
+} from "./commands/rss";
+import { middlewareLoggedIn } from "./middleware/logged_in_midleware";
 import {
   handlerLogin,
   handlerRegister,
@@ -27,7 +35,11 @@ async function main() {
   registerCommand(commandsRegistry, "reset", hanlderResetDb);
   registerCommand(commandsRegistry, "users", handlerGetAllUsers);
   registerCommand(commandsRegistry, "agg", agg);
-  registerCommand(commandsRegistry, "addfeed", addFeed);
+  registerCommand(commandsRegistry, "addfeed", middlewareLoggedIn(addFeed));
+  registerCommand(commandsRegistry, "feeds", feeds);
+  registerCommand(commandsRegistry, "following", middlewareLoggedIn(following));
+  registerCommand(commandsRegistry, "follow", middlewareLoggedIn(follow));
+  registerCommand(commandsRegistry, "unfollow", middlewareLoggedIn(unfollow));
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
     process.exit(0);
